@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT Bimasoft - Latihan Soal Bahasa Inggris XI</title>
+<style>
+  :root {
+    --primary-blue: #1565c0;
+    --dark-blue: #0d47a1;
+    --light-blue: #e3f2fd;
+    --accent-orange: #f59e0b;
+    --accent-orange-hover: #d97706;
+    --success-green: #16a34a;
+    --danger-red: #dc2626;
+    --bg-gray: #f0f4f8;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-gray);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Top Bar */
+  .top-bar {
+    width: 100%;
+    max-width: 900px;
+    background: #ffffff;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .btn-daftar {
+    background-color: var(--primary-blue);
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+    box-shadow: 0 2px 5px rgba(21, 101, 192, 0.3);
+  }
+
+  .btn-daftar:hover {
+    background-color: var(--dark-blue);
+  }
+
+  .clock-display {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-dark);
+    background: #f8fafc;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+  }
+
+  /* Blue Header Banner */
+  .header-banner {
+    width: 100%;
+    max-width: 900px;
+    background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+    color: white;
+    padding: 24px 20px 70px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-banner::after {
+    content: "";
+    position: absolute;
+    bottom: -30px;
+    left: -10%;
+    width: 120%;
+    height: 60px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+
+  .avatar-circle {
+    width: 72px;
+    height: 72px;
+    background: #ffffff;
+    border-radius: 50%;
+    margin: 0 auto 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border: 3px solid #90caf9;
+  }
+
+  .avatar-circle svg {
+    width: 44px;
+    height: 44px;
+    fill: #1565c0;
+  }
+
+  .student-name {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .student-class {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  /* Main Question Card */
+  .main-container {
+    width: 100%;
+    max-width: 900px;
+    padding: 0 16px 40px 16px;
+    margin-top: -48px;
+    z-index: 10;
+  }
+
+  .question-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    min-height: 460px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .q-number-badge {
+    background: var(--primary-blue);
+    color: white;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+  }
+
+  .q-type-badge {
+    background: var(--light-blue);
+    color: var(--dark-blue);
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+
+  .q-text {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #1e293b;
+    margin-bottom: 20px;
+    text-align: justify;
+  }
+
+  /* Options Styling */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: #ffffff;
+  }
+
+  .option-item:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+
+  .option-item.selected {
+    border-color: var(--primary-blue);
+    background: #eff6ff;
+  }
+
+  .option-item.correct-review {
+    border-color: var(--success-green);
+    background: #dcfce7;
+  }
+
+  .option-item.wrong-review {
+    border-color: var(--danger-red);
+    background: #fee2e2;
+  }
+
+  .opt-letter {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .option-item.selected .opt-letter {
+    background: var(--primary-blue);
+    color: #ffffff;
+  }
+
+  .opt-checkbox {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-weight: bold;
+    color: transparent;
+  }
+
+  .option-item.selected .opt-checkbox {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: white;
+  }
+
+  .opt-content {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #1e293b;
+  }
+
+  /* True/False Table */
+  .tf-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+
+  .tf-table th, .tf-table td {
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    text-align: left;
+  }
+
+  .tf-table th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: center;
+  }
+
+  .tf-table th:first-child {
+    text-align: left;
+  }
+
+  .tf-radio-cell {
+    text-align: center !important;
+    width: 85px;
+  }
+
+  .tf-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: 0.15s;
+  }
+
+  .tf-btn.active-true {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+  }
+
+  .tf-btn.active-false {
+    background: #475569;
+    color: white;
+    border-color: #475569;
+  }
+
+  /* Essay Box */
+  .essay-textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    resize: vertical;
+    margin-bottom: 16px;
+    outline: none;
+  }
+
+  .essay-textarea:focus {
+    border-color: var(--primary-blue);
+  }
+
+  /* Explanation Box */
+  .explanation-box {
+    display: none;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #14532d;
+  }
+
+  .explanation-box.show {
+    display: block;
+  }
+
+  /* Bottom Navigation Buttons */
+  .nav-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 340px;
+    width: 100%;
+    margin: 10px auto 0 auto;
+  }
+
+  .nav-btn {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+    text-align: center;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+  }
+
+  .nav-btn:active {
+    transform: scale(0.98);
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-prev { background-color: var(--primary-blue); }
+  .btn-ragu { background-color: var(--accent-orange); }
+  .btn-next { background-color: var(--primary-blue); }
+  .btn-finish { background-color: var(--success-green); }
+
+  /* Modal Daftar Soal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal-card {
+    background: white;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 20px;
+    padding: 22px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .modal-close {
+    background: #f1f5f9;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .grid-soal {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .grid-item {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .grid-item.answered {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+  }
+
+  .grid-item.ragu {
+    background: var(--accent-orange);
+    color: white;
+    border-color: var(--accent-orange);
+  }
+
+  .grid-item.current {
+    box-shadow: 0 0 0 3px #93c5fd;
+  }
+
+  .grid-tag {
+    font-size: 9px;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  .legend {
+    display: flex;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .result-summary {
+    display: none;
+    background: #eff6ff;
+    border: 2px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .result-summary.show { display: block; }
+  .score-big { font-size: 32px; font-weight: 800; color: var(--primary-blue); }
+</style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <button class="btn-daftar" onclick="toggleModal(true)">
+      <span>&#9776;</span> Daftar Soal
+    </button>
+    <div class="clock-display" id="liveClock">12:30:00</div>
+  </div>
+
+  <!-- Header Banner -->
+  <div class="header-banner">
+    <div class="avatar-circle">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+      </svg>
+    </div>
+    <div class="student-name">latsol inggris agak gampang</div>
+    <div class="student-class">sg ndek mau tek malah nyaingi inglan lek</div>
+  </div>
+
+  <!-- Main Card -->
+  <div class="main-container">
+    <div class="question-card">
+      <div>
+        <div class="result-summary" id="resultSummary">
+          <div style="font-weight: 700; color: #1e3a8a; margin-bottom: 4px;">UJIAN SELESAI — MODE PEMBAHASAN AKTIF</div>
+          <div class="score-big" id="scoreDisplay">Skor Objektif: 0 / 100</div>
+          <div style="font-size: 13px; color: #475569; margin-top: 4px;" id="scoreDetail"></div>
+        </div>
+
+        <div class="q-meta">
+          <span class="q-number-badge" id="qNumberBadge">Soal No. 1 / 40</span>
+          <span class="q-type-badge" id="qTypeBadge">Pilihan Ganda (A-E)</span>
+        </div>
+
+        <div id="questionArea"></div>
+        <div class="explanation-box" id="explanationBox"></div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="nav-btn btn-prev" id="btnPrev" onclick="prevQuestion()">Sebelumnya</button>
+        <button class="nav-btn btn-ragu" id="btnRagu" onclick="toggleRagu()">Ragu-ragu</button>
+        <button class="nav-btn btn-next" id="btnNext" onclick="nextQuestion()">Selanjutnya</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Daftar Soal -->
+  <div class="modal-overlay" id="soalModal" onclick="if(event.target===this) toggleModal(false)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size: 17px; color: #0f172a;">Navigasi Daftar Soal (40 Butir)</h3>
+        <button class="modal-close" onclick="toggleModal(false)">&times;</button>
+      </div>
+      <div class="grid-soal" id="gridSoal"></div>
+      <div class="legend">
+        <span><i class="dot" style="background:#1565c0"></i> Sudah Dijawab</span>
+        <span><i class="dot" style="background:#f59e0b"></i> Ragu-ragu</span>
+        <span><i class="dot" style="background:#fff; border:1px solid #cbd5e1"></i> Belum Dijawab</span>
+      </div>
+      <button class="nav-btn btn-finish" style="margin-top: 18px;" id="btnSubmitModal" onclick="submitExam()">Selesai & Koreksi Jawaban</button>
+    </div>
+  </div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2, '0');
+  const m = String(now.getMinutes()).padStart(2, '0');
+  const s = String(now.getSeconds()).padStart(2, '0');
+  document.getElementById('liveClock').textContent = `${h}:${m}:${s} WIB`;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+const questions = [
+  // 1-27: PG Biasa (A-E) Lebih Mudah
+  {
+    "no": 1,
+    "type": "PG",
+    "text": "Look at this social media post:<br><em>\"Don't forget to bring your own tumbler when buying coffee today! Let's reduce plastic waste together. 🌿 #EcoFriendly #SaveEarth\"</em><br>What is the main purpose of this post?",
+    "options": [
+      "To persuade followers to use reusable tumblers and reduce plastic waste.",
+      "To advertise a new coffee shop in town.",
+      "To complain about the price of plastic cups.",
+      "To invite people to a music concert.",
+      "To teach people how to make coffee at home."
+    ],
+    "answer": 0,
+    "explanation": "Postingan media sosial tersebut mengajak followers membawa tumbler sendiri untuk mengurangi sampah plastik."
+  },
+  {
+    "no": 2,
+    "type": "PG",
+    "text": "Read this opinion statement:<br><em>\"In my view, online learning is very helpful because students can study from anywhere, but it can also make them feel bored without direct friends.\"</em><br>What does the writer think about online learning?",
+    "options": [
+      "It has both benefits (flexible location) and drawbacks (feeling bored).",
+      "It is completely useless and should be banned forever.",
+      "It is much better than traditional school in every single way.",
+      "It prevents students from ever learning anything new.",
+      "It only works for teachers, not for students."
+    ],
+    "answer": 0,
+    "explanation": "Penulis menyampaikan pandangan seimbang: membantu karena fleksibel, tetapi bisa membuat bosan karena kurang interaksi langsung."
+  },
+  {
+    "no": 3,
+    "type": "PG",
+    "text": "Read the descriptive text:<br><em>\"My cat, Miko, has soft white fur and bright blue eyes. He loves sleeping on the living room sofa all afternoon and always greets me at the door when I come home.\"</em><br>What is the text mainly about?",
+    "options": [
+      "The physical appearance and habits of the writer's cat, Miko.",
+      "A guide on how to adopt stray cats.",
+      "The history of cat food brands in Indonesia.",
+      "Why dogs make better pets than cats.",
+      "How to build a cat house."
+    ],
+    "answer": 0,
+    "explanation": "Teks tersebut mendeskripsikan ciri fisik dan kebiasaan kucing peliharaan penulis yang bernama Miko."
+  },
+  {
+    "no": 4,
+    "type": "PG",
+    "text": "Read the analytical exposition thesis:<br><em>\"Smoking should be banned in all public parks because secondhand smoke harms children and pollutes clean air.\"</em><br>What is the purpose of this text?",
+    "options": [
+      "To persuade readers that smoking in public parks must be prohibited.",
+      "To tell a funny story about a park visitor.",
+      "To describe the steps of planting trees in a park.",
+      "To explain how cigarettes are manufactured.",
+      "To report news about a park opening."
+    ],
+    "answer": 0,
+    "explanation": "Teks eksposisi analitis bertujuan meyakinkan pembaca (persuasi) mengenai suatu isu, dalam hal ini pelarangan merokok di taman."
+  },
+  {
+    "no": 5,
+    "type": "PG",
+    "text": "Choose the correct adjective order to fill in the blank:<br>\"She bought a _______ table for her dining room.\"",
+    "options": [
+      "nice old wooden",
+      "wooden old nice",
+      "old nice wooden",
+      "nice wooden old",
+      "wooden nice old"
+    ],
+    "answer": 0,
+    "explanation": "Urutan kata sifat (adjective order) baku dalam bahasa Inggris adalah Opinion (nice) -> Age (old) -> Material (wooden)."
+  },
+  {
+    "no": 6,
+    "type": "PG",
+    "text": "Choose the correct adjective clause to complete the sentence:<br>\"The boy _______ won the science competition is my classmate.\"",
+    "options": [
+      "who",
+      "which",
+      "where",
+      "whose",
+      "when"
+    ],
+    "answer": 0,
+    "explanation": "Kata ganti penjelas (relative pronoun) untuk orang sebagai subjek adalah 'who'."
+  },
+  {
+    "no": 7,
+    "type": "PG",
+    "text": "Complete the second conditional sentence:<br>\"If I had more free time, I _______ join the English club.\"",
+    "options": [
+      "would",
+      "will",
+      "can",
+      "have",
+      "had"
+    ],
+    "answer": 0,
+    "explanation": "Conditional sentence tipe 2 menggunakan rumus: If + Past Tense, Subject + would + verb 1."
+  },
+  {
+    "no": 8,
+    "type": "PG",
+    "text": "Read the social media comment:<br><em>\"Just finished reading this amazing novel! The plot twists left me speechless. Highly recommended! 📖✨ #BookLover\"</em><br>What is the writer's feeling about the novel?",
+    "options": [
+      "Very impressed and satisfied.",
+      "Disappointed and bored.",
+      "Confused by the messy storyline.",
+      "Angry at the main character.",
+      "Indifferent and neutral."
+    ],
+    "answer": 0,
+    "explanation": "Penggunaan kata 'amazing', 'speechless', dan 'highly recommended' menunjukkan rasa kagum dan puas."
+  },
+  {
+    "no": 9,
+    "type": "PG",
+    "text": "Read the opinion text:<br><em>\"I believe school uniforms are important because they reduce social jealousy among students from different economic backgrounds.\"</em><br>What is the main reason given by the writer?",
+    "options": [
+      "Uniforms help reduce social jealousy among students.",
+      "Uniforms make students study harder for exams.",
+      "Uniforms are cheaper than casual clothes.",
+      "Uniforms prevent students from running in the hallway.",
+      "Uniforms make teachers look more professional."
+    ],
+    "answer": 0,
+    "explanation": "Alasan utama penulis mendukung seragam sekolah adalah mengurangi kecemburuan sosial."
+  },
+  {
+    "no": 10,
+    "type": "PG",
+    "text": "Read the descriptive text:<br><em>\"Borobudur is a massive Buddhist temple located in Central Java. Built in the 9th century, it is decorated with thousands of relief panels and large stone stupas.\"</em><br>What is described in the text?",
+    "options": [
+      "The location, history, and features of Borobudur Temple.",
+      "How to climb up the temple stairs quickly.",
+      "The recipe for traditional Central Javanese food.",
+      "A fictional story about an ancient kingdom.",
+      "The modern transportation system in Java."
+    ],
+    "answer": 0,
+    "explanation": "Teks tersebut mendeskripsikan Candi Borobudur secara fisik dan sejarah singkatnya."
+  },
+  {
+    "no": 11,
+    "type": "PG",
+    "text": "Read the analytical exposition:<br><em>\"Breakfast is the most important meal of the day. First, it gives us energy after a long sleep. Second, it improves our focus at school.\"</em><br>How many main reasons are given to support the thesis?",
+    "options": [
+      "Two reasons.",
+      "One reason.",
+      "Three reasons.",
+      "Four reasons.",
+      "No reasons."
+    ],
+    "answer": 0,
+    "explanation": "Teks menyebutkan 'First...' dan 'Second...', yang berarti ada dua alasan utama yang diberikan."
+  },
+  {
+    "no": 12,
+    "type": "PG",
+    "text": "Choose the correct adjective order:<br>\"She has a _______ handbag.\"",
+    "options": [
+      "small new red leather",
+      "red new small leather",
+      "leather small new red",
+      "new small leather red",
+      "small red new leather"
+    ],
+    "answer": 0,
+    "explanation": "Ukuran (small) mendahului usia (new), warna (red), dan bahan (leather)."
+  },
+  {
+    "no": 13,
+    "type": "PG",
+    "text": "Choose the correct adjective clause:<br>\"The laptop _______ I bought yesterday works very well.\"",
+    "options": [
+      "which",
+      "who",
+      "where",
+      "whose",
+      "whom"
+    ],
+    "answer": 0,
+    "explanation": "Kata ganti penjelas untuk benda (laptop) sebagai objek adalah 'which' atau 'that'."
+  },
+  {
+    "no": 14,
+    "type": "PG",
+    "text": "Complete the second conditional sentence:<br>\"If it rained right now, we _______ cancel the outdoor football match.\"",
+    "options": [
+      "would",
+      "will",
+      "can",
+      "have",
+      "had"
+    ],
+    "answer": 0,
+    "explanation": "Rumus tipe 2 menggunakan 'would' pada klausa utama."
+  },
+  {
+    "no": 15,
+    "type": "PG",
+    "text": "Read the social media post:<br><em>\"Traffic on the main street is completely blocked due to a fallen tree. Please use alternative routes! 🚗⚠️\"</em><br>What should drivers do according to the post?",
+    "options": [
+      "Use other roads/routes to avoid the traffic jam.",
+      "Wait patiently on the main street for hours.",
+      "Try to cut down the fallen tree themselves.",
+      "Park their cars and walk home immediately.",
+      "Call the police to report a traffic violation."
+    ],
+    "answer": 0,
+    "explanation": "Pesan menyarankan pengemudi memakai jalur alternatif karena jalan utama terhalang pohon tumbang."
+  },
+  {
+    "no": 16,
+    "type": "PG",
+    "text": "Read the opinion text:<br><em>\"Reading books is better than watching movies because books let us use our own imagination to picture the characters and places.\"</em><br>Why does the writer prefer reading books?",
+    "options": [
+      "Books allow readers to use their own imagination.",
+      "Movies are always too short to watch.",
+      "Books do not cost any money to buy.",
+      "Watching movies damages eyesight permanently.",
+      "Books have better soundtracks than movies."
+    ],
+    "answer": 0,
+    "explanation": "Alasan utama penulis adalah membaca buku membebaskan pembaca menggunakan imajinasi sendiri."
+  },
+  {
+    "no": 17,
+    "type": "PG",
+    "text": "Read the descriptive text:<br><em>\"My bedroom is small but cozy. Near the window, there is a wooden desk with a bright lamp and a comfortable green chair.\"</em><br>Where is the wooden desk located?",
+    "options": [
+      "Near the window.",
+      "Under the bed.",
+      "In the kitchen.",
+      "Outside the bedroom door.",
+      "Next to the wardrobe."
+    ],
+    "answer": 0,
+    "explanation": "Kalimat kedua menyatakan 'Near the window, there is a wooden desk...'."
+  },
+  {
+    "no": 18,
+    "type": "PG",
+    "text": "Read the analytical exposition:<br><em>\"Plastic bags are harmful to the environment because they take hundreds of years to decompose and pollute our oceans. Therefore, supermarkets should stop providing them.\"</em><br>What is the writer's final suggestion?",
+    "options": [
+      "Supermarkets should stop providing plastic bags.",
+      "Supermarkets should sell more plastic toys.",
+      "People should throw plastic bags into the river.",
+      "Plastic bags should be made thicker and heavier.",
+      "Oceans should be cleaned using plastic nets."
+    ],
+    "answer": 0,
+    "explanation": "Kesimpulan/saran penulis adalah supermarket harus berhenti menyediakan kantong plastik."
+  },
+  {
+    "no": 19,
+    "type": "PG",
+    "text": "Choose the correct adjective order:<br>\"He adopted a _______ dog from the animal shelter.\"",
+    "options": [
+      "cute little brown",
+      "brown little cute",
+      "little brown cute",
+      "cute brown little",
+      "brown cute little"
+    ],
+    "answer": 0,
+    "explanation": "Opinion (cute) -> size (little) -> color (brown)."
+  },
+  {
+    "no": 20,
+    "type": "PG",
+    "text": "Choose the correct adjective clause:<br>\"I remember the town _______ I spent my childhood summers.\"",
+    "options": [
+      "where",
+      "which",
+      "who",
+      "whose",
+      "when"
+    ],
+    "answer": 0,
+    "explanation": "Kata ganti penjelas untuk tempat (town) adalah 'where'."
+  },
+  {
+    "no": 21,
+    "type": "PG",
+    "text": "Complete the second conditional sentence:<br>\"If I _______ a superhero, I would help poor people around the world.\"",
+    "options": [
+      "were",
+      "am",
+      "is",
+      "be",
+      "have been"
+    ],
+    "answer": 0,
+    "explanation": "Dalam conditional tipe 2, subjek I/he/she/it menggunakan 'were' untuk pengandaian (subjunctive)."
+  },
+  {
+    "no": 22,
+    "type": "PG",
+    "text": "Read the social media post:<br><em>\"So proud of our school basketball team for winning the regional championship today! Hard work really pays off. 🏆🏀\"</em><br>What event is being celebrated in the post?",
+    "options": [
+      "Winning the regional basketball championship.",
+      "A school science exhibition.",
+      "A graduation ceremony party.",
+      "A painting competition victory.",
+      "A school music festival."
+    ],
+    "answer": 0,
+    "explanation": "Postingan merayakan kemenangan tim basket sekolah di kejuaraan regional."
+  },
+  {
+    "no": 23,
+    "type": "PG",
+    "text": "Read the opinion statement:<br><em>\"I think smartphones are useful for learning, but teenagers spend too much time playing games instead of studying.\"</em><br>What is the writer's concern about smartphones?",
+    "options": [
+      "Teenagers use them too much for playing games rather than studying.",
+      "They are too expensive for most students to buy.",
+      "They cannot connect to the internet properly.",
+      "They cause teachers to lose their jobs.",
+      "They have screens that are too bright."
+    ],
+    "answer": 0,
+    "explanation": "Kekhawatiran penulis adalah remaja menghabiskan terlalu banyak waktu untuk bermain game."
+  },
+  {
+    "no": 24,
+    "type": "PG",
+    "text": "Read the descriptive text:<br><em>\"Mount Bromo has a vast sea of sand and an active crater that constantly releases white smoke into the sky.\"</em><br>What can be seen at Mount Bromo according to the text?",
+    "options": [
+      "A sea of sand and an active crater releasing smoke.",
+      "Tall skyscrapers and busy shopping malls.",
+      "A deep blue ocean and white sandy beaches.",
+      "Dense green forests with wild tigers.",
+      "Long rivers used for boat racing."
+    ],
+    "answer": 0,
+    "explanation": "Teks menyebutkan 'sea of sand' dan 'active crater that constantly releases white smoke'."
+  },
+  {
+    "no": 25,
+    "type": "PG",
+    "text": "Choose the correct adjective order:<br>\"They live in a _______ house near the beach.\"",
+    "options": [
+      "modern large white",
+      "white large modern",
+      "large modern white",
+      "modern white large",
+      "white modern large"
+    ],
+    "answer": 0,
+    "explanation": "Ukuran (large) -> usia/gaya (modern) -> warna (white)."
+  },
+  {
+    "no": 26,
+    "type": "PG",
+    "text": "Choose the correct adjective clause:<br>\"The artist _______ paintings are on display won an international award.\"",
+    "options": [
+      "whose",
+      "who",
+      "which",
+      "whom",
+      "where"
+    ],
+    "answer": 0,
+    "explanation": "Menyatakan kepemilikan (paintings milik the artist) menggunakan kata ganti 'whose'."
+  },
+  {
+    "no": 27,
+    "type": "PG",
+    "text": "Complete the second conditional sentence:<br>\"If she spoke English fluently, she _______ apply for the scholarship abroad.\"",
+    "options": [
+      "would",
+      "will",
+      "can",
+      "has",
+      "had"
+    ],
+    "answer": 0,
+    "explanation": "Klausa utama conditional tipe 2 menggunakan 'would'."
+  },
+
+  // 28-32: PG Kompleks (Pilih 3 Jawaban Benar)
+  {
+    "no": 28,
+    "type": "PGK",
+    "text": "Social media posts usually contain certain common features. Select <strong>THREE elements</strong> that are typically found in social media posts!",
+    "options": [
+      "Short and catchy captions.",
+      "Hashtags for categorization (#).",
+      "Visuals like photos or videos.",
+      "A 50-page academic bibliography.",
+      "Formal legal contracts signed by a notary."
+    ],
+    "answers": [0, 1, 2],
+    "explanation": "Postingan media sosial umumnya singkat, memakai tagar (#), dan dilengkapi foto/video."
+  },
+  {
+    "no": 29,
+    "type": "PGK",
+    "text": "When writing an analytical exposition, what are <strong>THREE important parts</strong> of its structure?",
+    "options": [
+      "Thesis (introducing the topic and writer's position).",
+      "Arguments (supporting reasons with evidence).",
+      "Reiteration / Conclusion (restating the position).",
+      "A step-by-step recipe for baking cookies.",
+      "A romantic dialogue between two fictional characters."
+    ],
+    "answers": [0, 1, 2],
+    "explanation": "Struktur teks eksposisi analitis terdiri atas Thesis, Arguments, dan Reiteration/Conclusion."
+  },
+  {
+    "no": 30,
+    "type": "PGK",
+    "text": "Which of the following sentences follow the correct <strong>adjective order</strong> rules?",
+    "options": [
+      "She has a beautiful new silk dress.",
+      "He drives a fast red sports car.",
+      "They bought an expensive old wooden table.",
+      "He wears a leather black old jacket.",
+      "She has a round small blue box."
+    ],
+    "answers": [0, 1, 2],
+    "explanation": "Pilihan pertama, kedua, dan ketiga mengikuti urutan opini/ukuran -> usia/warna -> bahan."
+  },
+  {
+    "no": 31,
+    "type": "PGK",
+    "text": "Which of the following sentences contain a grammatically correct <strong>adjective clause</strong>?",
+    "options": [
+      "The man who helped me fix my car is a mechanic.",
+      "The book which I borrowed from the library is fascinating.",
+      "The house where I grew up is very old now.",
+      "The girl what sings on stage is my sister.",
+      "The dog who has black spots barks loudly."
+    ],
+    "answers": [0, 1, 2],
+    "explanation": "Penggunaan 'who' untuk orang, 'which' untuk benda, dan 'where' untuk tempat sudah tepat. (Hewan menggunakan 'which'/'that', bukan 'who')."
+  },
+  {
+    "no": 32,
+    "type": "PGK",
+    "text": "Which of the following sentences are correct examples of the <strong>second conditional</strong>?",
+    "options": [
+      "If I won the lottery, I would buy a big house.",
+      "If she studied harder, she would pass the exam.",
+      "If we lived closer to school, we would walk every day.",
+      "If it rains tomorrow, I will stay at home.",
+      "If I have time, I help you."
+    ],
+    "answers": [0, 1, 2],
+    "explanation": "Tiga kalimat pertama menggunakan rumus Past Tense + would, yang merupakan ciri khas second conditional."
+  },
+
+  // 33-37: Benar / Salah (5 soal)
+  {
+    "no": 33,
+    "type": "TF",
+    "text": "Evaluate the following statements about social media posts and opinions. Decide whether each statement is <strong>True</strong> or <strong>False</strong>!",
+    "statements": [
+      {
+        "text": "A social media post often uses informal language, emojis, and hashtags to engage readers.",
+        "correct": true
+      },
+      {
+        "text": "An opinion text is always considered an absolute scientific fact that cannot be debated.",
+        "correct": false
+      },
+      {
+        "text": "Expressing a personal view starting with 'I think' or 'In my view' is common in opinion texts.",
+        "correct": true
+      }
+    ],
+    "explanation": "Pernyataan 1 dan 3 benar, sedangkan opini bukanlah fakta mutlak yang tidak bisa didebat."
+  },
+  {
+    "no": 34,
+    "type": "TF",
+    "text": "Evaluate the following statements about descriptive and analytical texts. Decide whether each statement is <strong>True</strong> or <strong>False</strong>!",
+    "statements": [
+      {
+        "text": "A descriptive text aims to portray a specific person, animal, place, or object in detail.",
+        "correct": true
+      },
+      {
+        "text": "An analytical exposition tries to persuade the reader that a certain issue is important and argues a specific viewpoint.",
+        "correct": true
+      },
+      {
+        "text": "Descriptive texts rely heavily on arguments and debates rather than sensory details.",
+        "correct": false
+      }
+    ],
+    "explanation": "Pernyataan 1 dan 2 benar. Teks deskriptif mengandalkan detail panca indra, bukan argumen debat."
+  },
+  {
+    "no": 35,
+    "type": "TF",
+    "text": "Evaluate the following statements about adjective order. Decide whether each statement is <strong>True</strong> or <strong>False</strong>!",
+    "statements": [
+      {
+        "text": "Opinion adjectives (like 'lovely' or 'boring') generally come before descriptive adjectives (like size or color).",
+        "correct": true
+      },
+      {
+        "text": "Material adjectives (like 'wooden' or 'cotton') are placed closest to the noun they modify.",
+        "correct": true
+      },
+      {
+        "text": "Color adjectives always come before size adjectives in standard English word order.",
+        "correct": false
+      }
+    ],
+    "explanation": "Ukuran (size) selalu mendahului warna (color), bukan sebaliknya."
+  },
+  {
+    "no": 36,
+    "type": "TF",
+    "text": "Evaluate the following statements about adjective clauses. Decide whether each statement is <strong>True</strong> or <strong>False</strong>!",
+    "statements": [
+      {
+        "text": "An adjective clause functions like an adjective to modify a noun or pronoun.",
+        "correct": true
+      },
+      {
+        "text": "Relative pronouns like 'who', 'which', and 'that' are used to introduce adjective clauses.",
+        "correct": true
+      },
+      {
+        "text": "Adjective clauses always modify verbs instead of nouns.",
+        "correct": false
+      }
+    ],
+    "explanation": "Adjective clause memodifikasi noun atau pronoun, bukan verb (verb dimodifikasi oleh adverbial clause)."
+  },
+  {
+    "no": 37,
+    "type": "TF",
+    "text": "Evaluate the following statements about second conditional sentences. Decide whether each statement is <strong>True</strong> or <strong>False</strong>!",
+    "statements": [
+      {
+        "text": "Second conditional sentences describe unreal or imaginary situations in the present or future.",
+        "correct": true
+      },
+      {
+        "text": "The past tense form used in the 'if' clause indicates past time, not a hypothetical present situation.",
+        "correct": false
+      },
+      {
+        "text": "The main clause in a second conditional sentence typically uses 'would' followed by a base verb.",
+        "correct": true
+      }
+    ],
+    "explanation": "Bentuk past tense dalam if-clause tipe 2 menunjukkan situasi hipotetis/tidak nyata saat ini/masa depan, bukan waktu lampau."
+  },
+
+  // 38-40: Esai (3 soal)
+  {
+    "no": 38,
+    "type": "ESSAY",
+    "text": "Write a short <strong>analytical exposition paragraph</strong> (3–4 sentences) stating your opinion on whether homework should be limited for students. Make sure to include <strong>one second conditional sentence</strong> in your paragraph.",
+    "rubric": "<strong>Rubrik Penilaian Esai (Skor Maksimal 100):</strong><br>1. <strong>Struktur & Argumen (40%):</strong> Menyatakan pendapat (thesis) dengan alasan pendukung yang jelas mengenai pembatasan PR.<br>2. <strong>Penggunaan Second Conditional (40%):</strong> Berhasil menyematkan kalimat pengandaian tipe 2 dengan struktur yang tepat (If + past, would + verb 1).<br>3. <strong>Tata Bahasa & Ejaan (20%):</strong> Penggunaan kosakata dan struktur kalimat mudah dipahami serta minim kesalahan gramatikal."
+  },
+  {
+    "no": 39,
+    "type": "ESSAY",
+    "text": "Write a short <strong>descriptive text</strong> (3–4 sentences) describing your favorite place in your school (e.g., the library, canteen, or garden). In your description, include <strong>at least one multi-word noun phrase with correct adjective order</strong> (e.g., opinion/size + color/material + noun).",
+    "rubric": "<strong>Rubrik Penilaian Esai (Skor Maksimal 100):</strong><br>1. <strong>Deskripsi Tempat (40%):</strong> Menggambarkan tempat favorit di sekolah dengan detail panca indra/suasana yang jelas.<br>2. <strong>Adjective Order (40%):</strong> Menerapkan urutan kata sifat dengan benar (contoh: <em>a comfortable quiet reading room</em> atau <em>a large green school garden</em>).<br>3. <strong>Kelancaran Bahasa (20%):</strong> Kalimat tersusun rapi dan mudah dibaca."
+  },
+  {
+    "no": 40,
+    "type": "ESSAY",
+    "text": "Write two separate sentences: (1) Write a sentence expressing an opinion about learning English using a social media context, and (2) Write a sentence describing a person using an <strong>adjective clause</strong> (using 'who' or 'whose').",
+    "rubric": "<strong>Rubrik Penilaian Esai (Skor Maksimal 100):</strong><br>1. <strong>Kalimat Opini Media Sosial (50%):</strong> Menyusun kalimat opini yang relevan dengan konteks media sosial atau pembelajaran bahasa.<br>2. <strong>Kalimat Adjective Clause (50%):</strong> Menyusun kalimat yang memuat klausa penjelas orang ('who' atau 'whose') dengan benar."
+  }
+];
+
+let currentIndex = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let raguFlags = new Array(questions.length).fill(false);
+let isSubmitted = false;
+
+questions.forEach((q, idx) => {
+  if (q.type === "PG") {
+    const indexedOpts = q.options.map((text, origIdx) => ({
+      text,
+      isCorrect: origIdx === q.answer
+    }));
+    shuffleArray(indexedOpts);
+    q.options = indexedOpts.map(item => item.text);
+    q.answer = indexedOpts.findIndex(item => item.isCorrect);
+    userAnswers[idx] = null;
+  } else if (q.type === "PGK") {
+    const indexedOpts = q.options.map((text, origIdx) => ({
+      text,
+      isCorrect: q.answers.includes(origIdx)
+    }));
+    shuffleArray(indexedOpts);
+    q.options = indexedOpts.map(item => item.text);
+    q.answers = indexedOpts
+      .map((item, newIdx) => (item.isCorrect ? newIdx : -1))
+      .filter(newIdx => newIdx !== -1);
+    userAnswers[idx] = [];
+  } else if (q.type === "TF") {
+    shuffleArray(q.statements);
+    userAnswers[idx] = new Array(q.statements.length).fill(null);
+  }
+});
+
+function isAnswered(idx) {
+  const q = questions[idx];
+  const ans = userAnswers[idx];
+  if (q.type === "PG") return ans !== null;
+  if (q.type === "PGK") return Array.isArray(ans) && ans.length > 0;
+  if (q.type === "TF") return Array.isArray(ans) && ans.every(v => v !== null);
+  if (q.type === "ESSAY") return typeof ans === "string" && ans.trim().length > 0;
+  return false;
+}
+
+function renderQuestion() {
+  const q = questions[currentIndex];
+  const area = document.getElementById("questionArea");
+  const expBox = document.getElementById("explanationBox");
+
+  document.getElementById("qNumberBadge").textContent = `Soal No. ${q.no} / ${questions.length}`;
+
+  let typeLabel = "Pilihan Ganda Biasa (A–E)";
+  if (q.type === "PGK") typeLabel = "Pilihan Ganda Kompleks (Pilih 3 Jawaban)";
+  if (q.type === "TF") typeLabel = "Benar / Salah (Analisis Pernyataan)";
+  if (q.type === "ESSAY") typeLabel = "Uraian / Esai";
+  document.getElementById("qTypeBadge").textContent = typeLabel;
+
+  let html = `<div class="q-text">${q.text}</div>`;
+
+  if (q.type === "PG") {
+    const letters = ["A", "B", "C", "D", "E"];
+    html += `<div class="options-list">`;
+    q.options.forEach((opt, i) => {
+      const selected = userAnswers[currentIndex] === i;
+      let extraClass = selected ? "selected" : "";
+      if (isSubmitted) {
+        if (i === q.answer) extraClass += " correct-review";
+        else if (selected && i !== q.answer) extraClass += " wrong-review";
+      }
+      html += `
+        <div class="option-item ${extraClass}" onclick="selectPG(${i})">
+          <div class="opt-letter">${letters[i]}</div>
+          <div class="opt-content">${opt}</div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  } else if (q.type === "PGK") {
+    html += `<div class="options-list">`;
+    q.options.forEach((opt, i) => {
+      const selected = userAnswers[currentIndex].includes(i);
+      let extraClass = selected ? "selected" : "";
+      if (isSubmitted) {
+        if (q.answers.includes(i)) extraClass += " correct-review";
+        else if (selected && !q.answers.includes(i)) extraClass += " wrong-review";
+      }
+      html += `
+        <div class="option-item ${extraClass}" onclick="togglePGK(${i})">
+          <div class="opt-checkbox">${selected ? "&#10003;" : ""}</div>
+          <div class="opt-content">${opt}</div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  } else if (q.type === "TF") {
+    html += `
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th>Pernyataan Analisis</th>
+            <th>Benar</th>
+            <th>Salah</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+    q.statements.forEach((st, i) => {
+      const val = userAnswers[currentIndex][i];
+      let statusBadge = "";
+      if (isSubmitted) {
+        const isCorrect = val === st.correct;
+        statusBadge = isCorrect
+          ? `<div style="color:#16a34a; font-weight:700; font-size:12px; margin-top:4px;">&#10003; Tepat (${st.correct ? 'Benar' : 'Salah'})</div>`
+          : `<div style="color:#dc2626; font-weight:700; font-size:12px; margin-top:4px;">&#10007; Seharusnya: ${st.correct ? 'Benar' : 'Salah'}</div>`;
+      }
+      html += `
+        <tr>
+          <td>${st.text}${statusBadge}</td>
+          <td class="tf-radio-cell">
+            <button class="tf-btn ${val === true ? 'active-true' : ''}" onclick="setTF(${i}, true)">Benar</button>
+          </td>
+          <td class="tf-radio-cell">
+            <button class="tf-btn ${val === false ? 'active-false' : ''}" onclick="setTF(${i}, false)">Salah</button>
+          </td>
+        </tr>
+      `;
+    });
+    html += `</tbody></table>`;
+  } else if (q.type === "ESSAY") {
+    const val = userAnswers[currentIndex] || "";
+    html += `
+      <textarea class="essay-textarea" placeholder="Tuliskan jawaban Anda di sini..." oninput="saveEssay(this.value)" ${isSubmitted ? 'readonly' : ''}>${val}</textarea>
+    `;
+  }
+
+  area.innerHTML = html;
+
+  if (isSubmitted) {
+    expBox.classList.add("show");
+    if (q.type === "ESSAY") {
+      expBox.innerHTML = q.rubric;
+    } else {
+      expBox.innerHTML = `<strong>Pembahasan:</strong><br>${q.explanation}`;
+    }
+  } else {
+    expBox.classList.remove("show");
+  }
+
+  document.getElementById("btnPrev").disabled = currentIndex === 0;
+  const btnRagu = document.getElementById("btnRagu");
+  btnRagu.textContent = raguFlags[currentIndex] ? "Hapus Ragu-ragu" : "Ragu-ragu";
+
+  const btnNext = document.getElementById("btnNext");
+  if (currentIndex === questions.length - 1) {
+    if (!isSubmitted) {
+      btnNext.textContent = "Selesai & Koreksi";
+      btnNext.className = "nav-btn btn-finish";
+      btnNext.onclick = submitExam;
+    } else {
+      btnNext.textContent = "Lihat Ringkasan Skor";
+      btnNext.className = "nav-btn btn-next";
+      btnNext.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  } else {
+    btnNext.textContent = "Selanjutnya";
+    btnNext.className = "nav-btn btn-next";
+    btnNext.onclick = nextQuestion;
+  }
+
+  renderGrid();
+}
+
+function selectPG(optIdx) {
+  if (isSubmitted) return;
+  userAnswers[currentIndex] = optIdx;
+  renderQuestion();
+}
+
+function togglePGK(optIdx) {
+  if (isSubmitted) return;
+  const arr = userAnswers[currentIndex];
+  const pos = arr.indexOf(optIdx);
+  if (pos > -1) arr.splice(pos, 1);
+  else arr.push(optIdx);
+  renderQuestion();
+}
+
+function setTF(stmtIdx, val) {
+  if (isSubmitted) return;
+  userAnswers[currentIndex][stmtIdx] = val;
+  renderQuestion();
+}
+
+function saveEssay(text) {
+  if (isSubmitted) return;
+  userAnswers[currentIndex] = text;
+  renderGrid();
+}
+
+function toggleRagu() {
+  raguFlags[currentIndex] = !raguFlags[currentIndex];
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function nextQuestion() {
+  if (currentIndex < questions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function jumpTo(idx) {
+  currentIndex = idx;
+  toggleModal(false);
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleModal(open) {
+  const modal = document.getElementById("soalModal");
+  if (open) {
+    renderGrid();
+    modal.classList.add("open");
+  } else {
+    modal.classList.remove("open");
+  }
+}
+
+function renderGrid() {
+  const grid = document.getElementById("gridSoal");
+  let html = "";
+  questions.forEach((q, idx) => {
+    let cls = "grid-item";
+    if (idx === currentIndex) cls += " current";
+    if (raguFlags[idx]) cls += " ragu";
+    else if (isAnswered(idx)) cls += " answered";
+
+    let shortType = "PG";
+    if (q.type === "PGK") shortType = "PGK";
+    if (q.type === "TF") shortType = "B/S";
+    if (q.type === "ESSAY") shortType = "ESAI";
+
+    html += `
+      <button class="${cls}" onclick="jumpTo(${idx})">
+        <span>${q.no}</span>
+        <span class="grid-tag">${shortType}</span>
+      </button>
+    `;
+  });
+  grid.innerHTML = html;
+}
+
+function submitExam() {
+  if (!isSubmitted) {
+    const unanswered = questions.filter((_, i) => !isAnswered(i)).length;
+    if (unanswered > 0) {
+      const ok = confirm(`Masih ada ${unanswered} soal yang belum dijawab lengkap. Yakin ingin menyelesaikan dan mengoreksi ujian?`);
+      if (!ok) return;
+    }
+  }
+  isSubmitted = true;
+  toggleModal(false);
+
+  let correctCount = 0;
+  let totalObj = 37;
+
+  questions.forEach((q, idx) => {
+    const ans = userAnswers[idx];
+    if (q.type === "PG") {
+      if (ans === q.answer) correctCount += 1;
+    } else if (q.type === "PGK") {
+      if (Array.isArray(ans) && ans.length === q.answers.length && q.answers.every(a => ans.includes(a))) {
+        correctCount += 1;
+      }
+    } else if (q.type === "TF") {
+      if (Array.isArray(ans) && q.statements.every((st, sIdx) => ans[sIdx] === st.correct)) {
+        correctCount += 1;
+      }
+    }
+  });
+
+  const score = Math.round((correctCount / totalObj) * 100);
+  const summary = document.getElementById("resultSummary");
+  summary.classList.add("show");
+  document.getElementById("scoreDisplay").textContent = `Skor Objektif: ${score} / 100`;
+  document.getElementById("scoreDetail").textContent = `Benar sempurna ${correctCount} dari ${totalObj} soal objektif. Untuk 3 soal Esai (No. 38–40), silakan cocokkan dengan pedoman rubrik di bawah tiap soal.`;
+  document.getElementById("btnSubmitModal").style.display = "none";
+
+  currentIndex = 0;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
