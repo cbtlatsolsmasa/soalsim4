@@ -192,6 +192,103 @@
     text-align: justify;
   }
 
+  /* Social Media Mockup Card inside Question */
+  .socmed-card {
+    max-width: 420px;
+    margin: 14px auto 18px auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .socmed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .socmed-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .socmed-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .socmed-username {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+
+  .socmed-time {
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  .socmed-visual {
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .socmed-visual-icon {
+    font-size: 46px;
+    line-height: 1;
+  }
+
+  .socmed-visual-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.85);
+    color: #1e293b;
+  }
+
+  .socmed-actions {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 14px 2px 14px;
+    font-size: 13px;
+    color: #475569;
+    font-weight: 600;
+  }
+
+  .socmed-body {
+    padding: 6px 14px 14px 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #1e293b;
+  }
+
+  .socmed-hashtag {
+    color: #1565c0;
+    font-weight: 600;
+  }
+
   /* Options Styling */
   .options-list {
     display: flex;
@@ -544,8 +641,8 @@
         <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
       </svg>
     </div>
-    <div class="student-name">latsol inggris agak gampang</div>
-    <div class="student-class">sg ndek mau tek malah nyaingi inglan lek</div>
+    <div class="student-name">Latihan Soal Bahasa Inggris Kelas XI Semester Gasal</div>
+    <div class="student-class">Kurikulum Merdeka — Versi Lebih Mudah & Ilustrasi Sosmed</div>
   </div>
 
   <!-- Main Card -->
@@ -612,11 +709,11 @@ function shuffleArray(arr) {
 }
 
 const questions = [
-  // 1-27: PG Biasa (A-E) Lebih Mudah
+  // 1-27: PG Biasa (A-E)
   {
     "no": 1,
     "type": "PG",
-    "text": "Look at this social media post:<br><em>\"Don't forget to bring your own tumbler when buying coffee today! Let's reduce plastic waste together. 🌿 #EcoFriendly #SaveEarth\"</em><br>What is the main purpose of this post?",
+    "text": "Look at this social media post:<div class='socmed-card'><div class='socmed-header'><div class='socmed-user'><div class='socmed-avatar' style='background:#16a34a;'>E</div><div><div class='socmed-username'>@ecouser_id ✓</div><div class='socmed-time'>1 hour ago • Kudus</div></div></div><div>•••</div></div><div class='socmed-visual' style='background:linear-gradient(135deg,#dcfce7,#bbf7d0);'><div class='socmed-visual-icon'>🥤🌿</div><div class='socmed-visual-label'>Bring Your Own Tumbler</div></div><div class='socmed-actions'><span>❤️ 142 &nbsp; 💬 28 &nbsp; ↗️</span><span>🔖</span></div><div class='socmed-body'><strong>@ecouser_id</strong> Don't forget to bring your own tumbler when buying coffee today! Let's reduce plastic waste together. 🌿 <span class='socmed-hashtag'>#EcoFriendly #SaveEarth</span></div></div>What is the main purpose of this post?",
     "options": [
       "To persuade followers to use reusable tumblers and reduce plastic waste.",
       "To advertise a new coffee shop in town.",
@@ -714,7 +811,7 @@ const questions = [
   {
     "no": 8,
     "type": "PG",
-    "text": "Read the social media comment:<br><em>\"Just finished reading this amazing novel! The plot twists left me speechless. Highly recommended! 📖✨ #BookLover\"</em><br>What is the writer's feeling about the novel?",
+    "text": "Read the social media post:<div class='socmed-card'><div class='socmed-header'><div class='socmed-user'><div class='socmed-avatar' style='background:#7c3aed;'>R</div><div><div class='socmed-username'>@readwithrani</div><div class='socmed-time'>3 hours ago</div></div></div><div>•••</div></div><div class='socmed-visual' style='background:linear-gradient(135deg,#ede9fe,#ddd6fe);'><div class='socmed-visual-icon'>📖✨</div><div class='socmed-visual-label'>5 / 5 Stars • Must Read</div></div><div class='socmed-actions'><span>❤️ 89 &nbsp; 💬 14 &nbsp; ↗️</span><span>🔖</span></div><div class='socmed-body'><strong>@readwithrani</strong> Just finished reading this amazing novel! The plot twists left me speechless. Highly recommended! <span class='socmed-hashtag'>#BookLover #ReadingTime</span></div></div>What is the writer's feeling about the novel?",
     "options": [
       "Very impressed and satisfied.",
       "Disappointed and bored.",
@@ -812,7 +909,7 @@ const questions = [
   {
     "no": 15,
     "type": "PG",
-    "text": "Read the social media post:<br><em>\"Traffic on the main street is completely blocked due to a fallen tree. Please use alternative routes! 🚗⚠️\"</em><br>What should drivers do according to the post?",
+    "text": "Look at this social media post:<div class='socmed-card'><div class='socmed-header'><div class='socmed-user'><div class='socmed-avatar' style='background:#dc2626;'>T</div><div><div class='socmed-username'>@citytraffic_info ✓</div><div class='socmed-time'>15 mins ago • Main Avenue</div></div></div><div>•••</div></div><div class='socmed-visual' style='background:linear-gradient(135deg,#fee2e2,#fecaca);'><div class='socmed-visual-icon'>🌳🚧🚗</div><div class='socmed-visual-label'>Traffic Alert • Road Blocked</div></div><div class='socmed-actions'><span>❤️ 210 &nbsp; 💬 54 &nbsp; ↗️</span><span>🔖</span></div><div class='socmed-body'><strong>@citytraffic_info</strong> Traffic on the main street is completely blocked due to a fallen tree. Please use alternative routes! ⚠️ <span class='socmed-hashtag'>#TrafficUpdate #CityNews</span></div></div>What should drivers do according to the post?",
     "options": [
       "Use other roads/routes to avoid the traffic jam.",
       "Wait patiently on the main street for hours.",
@@ -910,7 +1007,7 @@ const questions = [
   {
     "no": 22,
     "type": "PG",
-    "text": "Read the social media post:<br><em>\"So proud of our school basketball team for winning the regional championship today! Hard work really pays off. 🏆🏀\"</em><br>What event is being celebrated in the post?",
+    "text": "Look at this social media post:<div class='socmed-card'><div class='socmed-header'><div class='socmed-user'><div class='socmed-avatar' style='background:#d97706;'>S</div><div><div class='socmed-username'>@sman1_hoops ✓</div><div class='socmed-time'>2 hours ago • Sports Arena</div></div></div><div>•••</div></div><div class='socmed-visual' style='background:linear-gradient(135deg,#fef3c7,#fde68a);'><div class='socmed-visual-icon'>🏆🏀🎉</div><div class='socmed-visual-label'>Regional Champions 2026</div></div><div class='socmed-actions'><span>❤️ 356 &nbsp; 💬 72 &nbsp; ↗️</span><span>🔖</span></div><div class='socmed-body'><strong>@sman1_hoops</strong> So proud of our school basketball team for winning the regional championship today! Hard work really pays off. <span class='socmed-hashtag'>#Champions #SchoolPride</span></div></div>What event is being celebrated in the post?",
     "options": [
       "Winning the regional basketball championship.",
       "A school science exhibition.",
@@ -992,7 +1089,7 @@ const questions = [
     "explanation": "Klausa utama conditional tipe 2 menggunakan 'would'."
   },
 
-  // 28-32: PG Kompleks (Pilih 3 Jawaban Benar)
+  // 28-32: PG Kompleks
   {
     "no": 28,
     "type": "PGK",
@@ -1047,7 +1144,7 @@ const questions = [
       "The dog who has black spots barks loudly."
     ],
     "answers": [0, 1, 2],
-    "explanation": "Penggunaan 'who' untuk orang, 'which' untuk benda, dan 'where' untuk tempat sudah tepat. (Hewan menggunakan 'which'/'that', bukan 'who')."
+    "explanation": "Penggunaan 'who' untuk orang, 'which' untuk benda, dan 'where' untuk tempat sudah tepat."
   },
   {
     "no": 32,
@@ -1064,7 +1161,7 @@ const questions = [
     "explanation": "Tiga kalimat pertama menggunakan rumus Past Tense + would, yang merupakan ciri khas second conditional."
   },
 
-  // 33-37: Benar / Salah (5 soal)
+  // 33-37: Benar / Salah
   {
     "no": 33,
     "type": "TF",
@@ -1143,7 +1240,7 @@ const questions = [
         "correct": false
       }
     ],
-    "explanation": "Adjective clause memodifikasi noun atau pronoun, bukan verb (verb dimodifikasi oleh adverbial clause)."
+    "explanation": "Adjective clause memodifikasi noun atau pronoun, bukan verb."
   },
   {
     "no": 37,
@@ -1166,7 +1263,7 @@ const questions = [
     "explanation": "Bentuk past tense dalam if-clause tipe 2 menunjukkan situasi hipotetis/tidak nyata saat ini/masa depan, bukan waktu lampau."
   },
 
-  // 38-40: Esai (3 soal)
+  // 38-40: Esai
   {
     "no": 38,
     "type": "ESSAY",
