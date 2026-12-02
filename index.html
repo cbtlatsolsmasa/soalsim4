@@ -192,7 +192,7 @@
     text-align: justify;
   }
 
-  /* Social Media Mockup Card inside Question */
+  /* Social Media Mockup Card */
   .socmed-card {
     max-width: 420px;
     margin: 14px auto 18px auto;
@@ -709,19 +709,19 @@ function shuffleArray(arr) {
 }
 
 const questions = [
-  // 1-27: PG Biasa (A-E)
+  // 1-27: PG Biasa (A-E) dengan kunci jawaban tersebar di A, B, C, D, E
   {
     "no": 1,
     "type": "PG",
     "text": "Look at this social media post:<div class='socmed-card'><div class='socmed-header'><div class='socmed-user'><div class='socmed-avatar' style='background:#16a34a;'>E</div><div><div class='socmed-username'>@ecouser_id ✓</div><div class='socmed-time'>1 hour ago • Kudus</div></div></div><div>•••</div></div><div class='socmed-visual' style='background:linear-gradient(135deg,#dcfce7,#bbf7d0);'><div class='socmed-visual-icon'>🥤🌿</div><div class='socmed-visual-label'>Bring Your Own Tumbler</div></div><div class='socmed-actions'><span>❤️ 142 &nbsp; 💬 28 &nbsp; ↗️</span><span>🔖</span></div><div class='socmed-body'><strong>@ecouser_id</strong> Don't forget to bring your own tumbler when buying coffee today! Let's reduce plastic waste together. 🌿 <span class='socmed-hashtag'>#EcoFriendly #SaveEarth</span></div></div>What is the main purpose of this post?",
     "options": [
-      "To persuade followers to use reusable tumblers and reduce plastic waste.",
       "To advertise a new coffee shop in town.",
+      "To persuade followers to use reusable tumblers and reduce plastic waste.",
       "To complain about the price of plastic cups.",
       "To invite people to a music concert.",
       "To teach people how to make coffee at home."
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Postingan media sosial tersebut mengajak followers membawa tumbler sendiri untuk mengurangi sampah plastik."
   },
   {
@@ -729,13 +729,13 @@ const questions = [
     "type": "PG",
     "text": "Read this opinion statement:<br><em>\"In my view, online learning is very helpful because students can study from anywhere, but it can also make them feel bored without direct friends.\"</em><br>What does the writer think about online learning?",
     "options": [
-      "It has both benefits (flexible location) and drawbacks (feeling bored).",
       "It is completely useless and should be banned forever.",
       "It is much better than traditional school in every single way.",
+      "It has both benefits (flexible location) and drawbacks (feeling bored).",
       "It prevents students from ever learning anything new.",
       "It only works for teachers, not for students."
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Penulis menyampaikan pandangan seimbang: membantu karena fleksibel, tetapi bisa membuat bosan karena kurang interaksi langsung."
   },
   {
@@ -743,13 +743,13 @@ const questions = [
     "type": "PG",
     "text": "Read the descriptive text:<br><em>\"My cat, Miko, has soft white fur and bright blue eyes. He loves sleeping on the living room sofa all afternoon and always greets me at the door when I come home.\"</em><br>What is the text mainly about?",
     "options": [
-      "The physical appearance and habits of the writer's cat, Miko.",
       "A guide on how to adopt stray cats.",
       "The history of cat food brands in Indonesia.",
       "Why dogs make better pets than cats.",
+      "The physical appearance and habits of the writer's cat, Miko.",
       "How to build a cat house."
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Teks tersebut mendeskripsikan ciri fisik dan kebiasaan kucing peliharaan penulis yang bernama Miko."
   },
   {
@@ -757,13 +757,13 @@ const questions = [
     "type": "PG",
     "text": "Read the analytical exposition thesis:<br><em>\"Smoking should be banned in all public parks because secondhand smoke harms children and pollutes clean air.\"</em><br>What is the purpose of this text?",
     "options": [
-      "To persuade readers that smoking in public parks must be prohibited.",
       "To tell a funny story about a park visitor.",
-      "To describe the steps of planting trees in a park.",
+      "To report news about a park opening.",
       "To explain how cigarettes are manufactured.",
-      "To report news about a park opening."
+      "To describe the steps of planting trees in a park.",
+      "To persuade readers that smoking in public parks must be prohibited."
     ],
-    "answer": 0,
+    "answer": 4,
     "explanation": "Teks eksposisi analitis bertujuan meyakinkan pembaca (persuasi) mengenai suatu isu, dalam hal ini pelarangan merokok di taman."
   },
   {
@@ -785,13 +785,13 @@ const questions = [
     "type": "PG",
     "text": "Choose the correct adjective clause to complete the sentence:<br>\"The boy _______ won the science competition is my classmate.\"",
     "options": [
-      "who",
       "which",
+      "who",
       "where",
       "whose",
       "when"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Kata ganti penjelas (relative pronoun) untuk orang sebagai subjek adalah 'who'."
   },
   {
@@ -799,13 +799,13 @@ const questions = [
     "type": "PG",
     "text": "Complete the second conditional sentence:<br>\"If I had more free time, I _______ join the English club.\"",
     "options": [
-      "would",
       "will",
+      "would",
       "can",
       "have",
       "had"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Conditional sentence tipe 2 menggunakan rumus: If + Past Tense, Subject + would + verb 1."
   },
   {
@@ -813,13 +813,13 @@ const questions = [
     "type": "PG",
     "text": "Read the social media post:<div class='socmed-card'><div class='socmed-header'><div class='socmed-user'><div class='socmed-avatar' style='background:#7c3aed;'>R</div><div><div class='socmed-username'>@readwithrani</div><div class='socmed-time'>3 hours ago</div></div></div><div>•••</div></div><div class='socmed-visual' style='background:linear-gradient(135deg,#ede9fe,#ddd6fe);'><div class='socmed-visual-icon'>📖✨</div><div class='socmed-visual-label'>5 / 5 Stars • Must Read</div></div><div class='socmed-actions'><span>❤️ 89 &nbsp; 💬 14 &nbsp; ↗️</span><span>🔖</span></div><div class='socmed-body'><strong>@readwithrani</strong> Just finished reading this amazing novel! The plot twists left me speechless. Highly recommended! <span class='socmed-hashtag'>#BookLover #ReadingTime</span></div></div>What is the writer's feeling about the novel?",
     "options": [
-      "Very impressed and satisfied.",
       "Disappointed and bored.",
+      "Very impressed and satisfied.",
       "Confused by the messy storyline.",
       "Angry at the main character.",
       "Indifferent and neutral."
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Penggunaan kata 'amazing', 'speechless', dan 'highly recommended' menunjukkan rasa kagum dan puas."
   },
   {
@@ -827,13 +827,13 @@ const questions = [
     "type": "PG",
     "text": "Read the opinion text:<br><em>\"I believe school uniforms are important because they reduce social jealousy among students from different economic backgrounds.\"</em><br>What is the main reason given by the writer?",
     "options": [
-      "Uniforms help reduce social jealousy among students.",
       "Uniforms make students study harder for exams.",
       "Uniforms are cheaper than casual clothes.",
+      "Uniforms help reduce social jealousy among students.",
       "Uniforms prevent students from running in the hallway.",
       "Uniforms make teachers look more professional."
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Alasan utama penulis mendukung seragam sekolah adalah mengurangi kecemburuan sosial."
   },
   {
@@ -841,13 +841,13 @@ const questions = [
     "type": "PG",
     "text": "Read the descriptive text:<br><em>\"Borobudur is a massive Buddhist temple located in Central Java. Built in the 9th century, it is decorated with thousands of relief panels and large stone stupas.\"</em><br>What is described in the text?",
     "options": [
-      "The location, history, and features of Borobudur Temple.",
       "How to climb up the temple stairs quickly.",
       "The recipe for traditional Central Javanese food.",
+      "The location, history, and features of Borobudur Temple.",
       "A fictional story about an ancient kingdom.",
       "The modern transportation system in Java."
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Teks tersebut mendeskripsikan Candi Borobudur secara fisik dan sejarah singkatnya."
   },
   {
@@ -855,13 +855,13 @@ const questions = [
     "type": "PG",
     "text": "Read the analytical exposition:<br><em>\"Breakfast is the most important meal of the day. First, it gives us energy after a long sleep. Second, it improves our focus at school.\"</em><br>How many main reasons are given to support the thesis?",
     "options": [
-      "Two reasons.",
       "One reason.",
+      "Two reasons.",
       "Three reasons.",
       "Four reasons.",
       "No reasons."
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Teks menyebutkan 'First...' dan 'Second...', yang berarti ada dua alasan utama yang diberikan."
   },
   {
@@ -869,13 +869,13 @@ const questions = [
     "type": "PG",
     "text": "Choose the correct adjective order:<br>\"She has a _______ handbag.\"",
     "options": [
-      "small new red leather",
       "red new small leather",
       "leather small new red",
+      "small new red leather",
       "new small leather red",
       "small red new leather"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Ukuran (small) mendahului usia (new), warna (red), dan bahan (leather)."
   },
   {
@@ -883,13 +883,13 @@ const questions = [
     "type": "PG",
     "text": "Choose the correct adjective clause:<br>\"The laptop _______ I bought yesterday works very well.\"",
     "options": [
-      "which",
       "who",
+      "which",
       "where",
       "whose",
       "whom"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Kata ganti penjelas untuk benda (laptop) sebagai objek adalah 'which' atau 'that'."
   },
   {
@@ -897,13 +897,13 @@ const questions = [
     "type": "PG",
     "text": "Complete the second conditional sentence:<br>\"If it rained right now, we _______ cancel the outdoor football match.\"",
     "options": [
-      "would",
       "will",
       "can",
+      "would",
       "have",
       "had"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Rumus tipe 2 menggunakan 'would' pada klausa utama."
   },
   {
@@ -911,13 +911,13 @@ const questions = [
     "type": "PG",
     "text": "Look at this social media post:<div class='socmed-card'><div class='socmed-header'><div class='socmed-user'><div class='socmed-avatar' style='background:#dc2626;'>T</div><div><div class='socmed-username'>@citytraffic_info ✓</div><div class='socmed-time'>15 mins ago • Main Avenue</div></div></div><div>•••</div></div><div class='socmed-visual' style='background:linear-gradient(135deg,#fee2e2,#fecaca);'><div class='socmed-visual-icon'>🌳🚧🚗</div><div class='socmed-visual-label'>Traffic Alert • Road Blocked</div></div><div class='socmed-actions'><span>❤️ 210 &nbsp; 💬 54 &nbsp; ↗️</span><span>🔖</span></div><div class='socmed-body'><strong>@citytraffic_info</strong> Traffic on the main street is completely blocked due to a fallen tree. Please use alternative routes! ⚠️ <span class='socmed-hashtag'>#TrafficUpdate #CityNews</span></div></div>What should drivers do according to the post?",
     "options": [
-      "Use other roads/routes to avoid the traffic jam.",
       "Wait patiently on the main street for hours.",
+      "Use other roads/routes to avoid the traffic jam.",
       "Try to cut down the fallen tree themselves.",
       "Park their cars and walk home immediately.",
       "Call the police to report a traffic violation."
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Pesan menyarankan pengemudi memakai jalur alternatif karena jalan utama terhalang pohon tumbang."
   },
   {
@@ -939,13 +939,13 @@ const questions = [
     "type": "PG",
     "text": "Read the descriptive text:<br><em>\"My bedroom is small but cozy. Near the window, there is a wooden desk with a bright lamp and a comfortable green chair.\"</em><br>Where is the wooden desk located?",
     "options": [
-      "Near the window.",
       "Under the bed.",
       "In the kitchen.",
+      "Near the window.",
       "Outside the bedroom door.",
       "Next to the wardrobe."
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Kalimat kedua menyatakan 'Near the window, there is a wooden desk...'."
   },
   {
@@ -953,13 +953,13 @@ const questions = [
     "type": "PG",
     "text": "Read the analytical exposition:<br><em>\"Plastic bags are harmful to the environment because they take hundreds of years to decompose and pollute our oceans. Therefore, supermarkets should stop providing them.\"</em><br>What is the writer's final suggestion?",
     "options": [
-      "Supermarkets should stop providing plastic bags.",
       "Supermarkets should sell more plastic toys.",
       "People should throw plastic bags into the river.",
       "Plastic bags should be made thicker and heavier.",
-      "Oceans should be cleaned using plastic nets."
+      "Oceans should be cleaned using plastic nets.",
+      "Supermarkets should stop providing plastic bags."
     ],
-    "answer": 0,
+    "answer": 4,
     "explanation": "Kesimpulan/saran penulis adalah supermarket harus berhenti menyediakan kantong plastik."
   },
   {
@@ -967,13 +967,13 @@ const questions = [
     "type": "PG",
     "text": "Choose the correct adjective order:<br>\"He adopted a _______ dog from the animal shelter.\"",
     "options": [
-      "cute little brown",
       "brown little cute",
+      "cute little brown",
       "little brown cute",
       "cute brown little",
       "brown cute little"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Opinion (cute) -> size (little) -> color (brown)."
   },
   {
@@ -981,13 +981,13 @@ const questions = [
     "type": "PG",
     "text": "Choose the correct adjective clause:<br>\"I remember the town _______ I spent my childhood summers.\"",
     "options": [
-      "where",
       "which",
       "who",
+      "where",
       "whose",
       "when"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Kata ganti penjelas untuk tempat (town) adalah 'where'."
   },
   {
@@ -995,13 +995,13 @@ const questions = [
     "type": "PG",
     "text": "Complete the second conditional sentence:<br>\"If I _______ a superhero, I would help poor people around the world.\"",
     "options": [
-      "were",
       "am",
       "is",
+      "were",
       "be",
       "have been"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Dalam conditional tipe 2, subjek I/he/she/it menggunakan 'were' untuk pengandaian (subjunctive)."
   },
   {
@@ -1009,13 +1009,13 @@ const questions = [
     "type": "PG",
     "text": "Look at this social media post:<div class='socmed-card'><div class='socmed-header'><div class='socmed-user'><div class='socmed-avatar' style='background:#d97706;'>S</div><div><div class='socmed-username'>@sman1_hoops ✓</div><div class='socmed-time'>2 hours ago • Sports Arena</div></div></div><div>•••</div></div><div class='socmed-visual' style='background:linear-gradient(135deg,#fef3c7,#fde68a);'><div class='socmed-visual-icon'>🏆🏀🎉</div><div class='socmed-visual-label'>Regional Champions 2026</div></div><div class='socmed-actions'><span>❤️ 356 &nbsp; 💬 72 &nbsp; ↗️</span><span>🔖</span></div><div class='socmed-body'><strong>@sman1_hoops</strong> So proud of our school basketball team for winning the regional championship today! Hard work really pays off. <span class='socmed-hashtag'>#Champions #SchoolPride</span></div></div>What event is being celebrated in the post?",
     "options": [
-      "Winning the regional basketball championship.",
       "A school science exhibition.",
+      "Winning the regional basketball championship.",
       "A graduation ceremony party.",
       "A painting competition victory.",
       "A school music festival."
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Postingan merayakan kemenangan tim basket sekolah di kejuaraan regional."
   },
   {
@@ -1023,13 +1023,13 @@ const questions = [
     "type": "PG",
     "text": "Read the opinion statement:<br><em>\"I think smartphones are useful for learning, but teenagers spend too much time playing games instead of studying.\"</em><br>What is the writer's concern about smartphones?",
     "options": [
-      "Teenagers use them too much for playing games rather than studying.",
       "They are too expensive for most students to buy.",
       "They cannot connect to the internet properly.",
+      "Teenagers use them too much for playing games rather than studying.",
       "They cause teachers to lose their jobs.",
       "They have screens that are too bright."
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Kekhawatiran penulis adalah remaja menghabiskan terlalu banyak waktu untuk bermain game."
   },
   {
@@ -1051,13 +1051,13 @@ const questions = [
     "type": "PG",
     "text": "Choose the correct adjective order:<br>\"They live in a _______ house near the beach.\"",
     "options": [
-      "modern large white",
       "white large modern",
       "large modern white",
       "modern white large",
-      "white modern large"
+      "white modern large",
+      "modern large white"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Ukuran (large) -> usia/gaya (modern) -> warna (white)."
   },
   {
@@ -1065,13 +1065,13 @@ const questions = [
     "type": "PG",
     "text": "Choose the correct adjective clause:<br>\"The artist _______ paintings are on display won an international award.\"",
     "options": [
-      "whose",
       "who",
       "which",
+      "whose",
       "whom",
       "where"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Menyatakan kepemilikan (paintings milik the artist) menggunakan kata ganti 'whose'."
   },
   {
@@ -1079,13 +1079,13 @@ const questions = [
     "type": "PG",
     "text": "Complete the second conditional sentence:<br>\"If she spoke English fluently, she _______ apply for the scholarship abroad.\"",
     "options": [
-      "would",
       "will",
       "can",
       "has",
-      "had"
+      "had",
+      "would"
     ],
-    "answer": 0,
+    "answer": 4,
     "explanation": "Klausa utama conditional tipe 2 menggunakan 'would'."
   },
 
@@ -1273,14 +1273,14 @@ const questions = [
   {
     "no": 39,
     "type": "ESSAY",
-    "text": "Write a short <strong>descriptive text</strong> (3–4 sentences) describing your favorite place in your school (e.g., the library, canteen, or garden). In your description, include <strong>at least one multi-word noun phrase with correct adjective order</strong> (e.g., opinion/size + color/material + noun).",
-    "rubric": "<strong>Rubrik Penilaian Esai (Skor Maksimal 100):</strong><br>1. <strong>Deskripsi Tempat (40%):</strong> Menggambarkan tempat favorit di sekolah dengan detail panca indra/suasana yang jelas.<br>2. <strong>Adjective Order (40%):</strong> Menerapkan urutan kata sifat dengan benar (contoh: <em>a comfortable quiet reading room</em> atau <em>a large green school garden</em>).<br>3. <strong>Kelancaran Bahasa (20%):</strong> Kalimat tersusun rapi dan mudah dibaca."
+    "text": "Write a short 2–3 sentence <strong>descriptive text</strong> describing a cozy classroom. Include <strong>one adjective phrase with correct adjective order</strong>.",
+    "rubric": "<strong>Rubrik Penilaian Esai (Skor Maksimal 100):</strong><br>1. <strong>Deskripsi Ruangan (40%):</strong> Menggambarkan kelas yang nyaman.<br>2. <strong>Adjective Order (40%):</strong> Menerapkan urutan kata sifat dengan benar (contoh: <em>a comfortable quiet classroom</em>).<br>3. <strong>Kelancaran Bahasa (20%):</strong> Kalimat tersusun rapi."
   },
   {
     "no": 40,
     "type": "ESSAY",
-    "text": "Write two separate sentences: (1) Write a sentence expressing an opinion about learning English using a social media context, and (2) Write a sentence describing a person using an <strong>adjective clause</strong> (using 'who' or 'whose').",
-    "rubric": "<strong>Rubrik Penilaian Esai (Skor Maksimal 100):</strong><br>1. <strong>Kalimat Opini Media Sosial (50%):</strong> Menyusun kalimat opini yang relevan dengan konteks media sosial atau pembelajaran bahasa.<br>2. <strong>Kalimat Adjective Clause (50%):</strong> Menyusun kalimat yang memuat klausa penjelas orang ('who' atau 'whose') dengan benar."
+    "text": "Write two separate sentences: (1) Write an opinion sentence about social media, and (2) Write a sentence describing a person using an <strong>adjective clause</strong> (using 'who').",
+    "rubric": "<strong>Rubrik Penilaian Esai (Skor Maksimal 100):</strong><br>1. <strong>Kalimat Opini (50%):</strong> Menyusun kalimat opini terkait media sosial.<br>2. <strong>Adjective Clause (50%):</strong> Menyusun kalimat yang memuat klausa 'who' dengan benar."
   }
 ];
 
@@ -1290,29 +1290,11 @@ let raguFlags = new Array(questions.length).fill(false);
 let isSubmitted = false;
 
 questions.forEach((q, idx) => {
-  if (q.type === "PG") {
-    const indexedOpts = q.options.map((text, origIdx) => ({
-      text,
-      isCorrect: origIdx === q.answer
-    }));
-    shuffleArray(indexedOpts);
-    q.options = indexedOpts.map(item => item.text);
-    q.answer = indexedOpts.findIndex(item => item.isCorrect);
-    userAnswers[idx] = null;
-  } else if (q.type === "PGK") {
-    const indexedOpts = q.options.map((text, origIdx) => ({
-      text,
-      isCorrect: q.answers.includes(origIdx)
-    }));
-    shuffleArray(indexedOpts);
-    q.options = indexedOpts.map(item => item.text);
-    q.answers = indexedOpts
-      .map((item, newIdx) => (item.isCorrect ? newIdx : -1))
-      .filter(newIdx => newIdx !== -1);
-    userAnswers[idx] = [];
-  } else if (q.type === "TF") {
+  if (q.type === "TF") {
     shuffleArray(q.statements);
     userAnswers[idx] = new Array(q.statements.length).fill(null);
+  } else if (q.type === "PGK") {
+    userAnswers[idx] = [];
   }
 });
 
